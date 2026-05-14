@@ -1,0 +1,686 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: sans-serif;
+    color: white; /* Cor padrão do texto no body */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+header {
+    background-color: #9f99d1;
+    text-align: center;
+    padding: 20px;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 0 20px;
+    gap: 20px;
+}
+
+.header-content h1 {
+    font-family: 'Quicksand', sans-serif; /* Sua fonte redondinha */
+    font-size: 1.3em; /* Tamanho do título (ajuste se quiser menor) */
+    color: white; /* Cor do texto */
+    margin: 0; /* Remove margens padrão */
+    padding: 0; /* Remove paddings padrão */
+    white-space: nowrap; /* Impede que o título quebre linha */
+    align-self: center; /* Alinha o h1 verticalmente ao centro do header-content */
+    margin-left: 10px; /* ESPAÇO ENTRE A LOGO E O TÍTULO */
+    margin-right: auto;
+    }
+
+.header-content .logo {
+    height: 40px;
+}
+
+.menu-icon {
+    cursor: pointer;
+    padding: 10px;
+}
+
+.menu-icon .bar {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 5px 0;
+    transition: 0.4s;
+}
+
+
+.container {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+}
+
+/* --- Estilos do Carrossel (mantidos) --- */
+.carousel-section {
+    flex: 2;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 880px;
+    max-height: 500px;
+    min-height: 300px;
+}
+
+.carousel-container {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    height: 100%;
+}
+
+.carousel-slide {
+    min-width: 100%;
+    position: relative;
+    display: none;
+    height: 100%;
+}
+
+.carousel-slide.active {
+    display: block;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.carousel-text {
+    position: absolute;
+    bottom: 20%;
+    left: 10%;
+    text-align: left;
+    color: white;
+    max-width: 50%;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.carousel-text .game-title {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.carousel-text .news-title {
+    font-size: 2.5em;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.carousel-text .more-button {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.carousel-text .more-button:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.carousel-nav {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+
+.dot {
+    height: 15px;
+    width: 15px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+}
+
+.dot.active, .dot:hover {
+    background-color: #717171;
+}
+
+.prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    padding: 16px;
+    margin-top: -22px;
+    color: white;
+    font-weight: bold;
+    font-size: 30px;
+    transition: 0.6s ease;
+    border-radius: 0 3px 3px 0;
+    user-select: none;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.next {
+    right: 0;
+    border-radius: 3px 0 0 3px;
+}
+
+.prev {
+    left: 0;
+}
+
+.prev:hover, .next:hover {
+    background-color: rgba(0,0,0,0.8);
+}
+
+/* --- Estilos para a Seção de Introdução --- */
+.introduction-section {
+    /* Esta seção vai ocupar o espaço do 'article' se não houver um */
+    /* Como está dentro de .container que é flex, ela também pode usar flex: */
+    flex: 2; /* Para ocupar a mesma proporção que o carrossel (ou article se reativado) */
+    background-color: #dbaad7; /* Cor de fundo do antigo article, ou outra de sua preferência */
+    padding: 40px; /* Mais padding para o texto */
+    text-align: center; /* Centraliza o texto dentro da seção */
+    margin-top: 20px; /* Espaço entre o carrossel e a introdução */
+    margin-bottom: 20px; /* Espaço entre a introdução e o aside/nav */
+   /* border-radius: 10px; /* Leve arredondamento das bordas */
+    max-width: 1200px; /* Limita a largura para melhor leitura */
+    width: 100%; /* Garante que ocupe a largura disponível no flex */
+    box-sizing: border-box; /* Inclui padding na largura */
+}
+
+.introduction-title {
+    color: rgb(13, 14, 32); /* Cor do título: rgb 13,14,32 */
+    font-size: 2.5em;
+    margin-bottom: 25px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.introduction-section p {
+    color: black; /* Cor do texto do parágrafo: preto */
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin-bottom: 15px; /* Espaço entre os parágrafos */
+    max-width: 800px; /* Limita a largura dos parágrafos para melhor leitura */
+    margin-left: auto; /* Centraliza os parágrafos dentro da seção */
+    margin-right: auto;
+}
+
+/* --- Estilos para o Aside (Produtos) - mantidos --- */
+.aside-products {
+    background-color: #f6beb0;
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    overflow-y: auto;
+}
+
+.product-card {
+    display: block;
+    position: relative;
+    width: 100%;
+    max-width: 250px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease-in-out;
+}
+
+.product-card:hover {
+    transform: scale(1.02);
+}
+
+.product-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.product-card:hover img {
+    opacity: 0.7;
+}
+
+.product-label {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #4CAF50;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+.product-info {
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #333;
+    text-align: left;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.product-info .product-game {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.product-info .product-description {
+    font-size: 0.9em;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+/* --- Estilos para a Nav (Notícias) - mantidos --- */
+.nav-news-cards {
+    background-color: #86bada;
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    overflow-y: auto;
+}
+
+.news-card {
+    background-color: #fff;
+    color: #333;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    width: 100%;
+    max-width: 356px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease-in-out;
+}
+
+.news-card:hover {
+    transform: scale(1.02);
+}
+
+.news-card .news-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.news-content {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    gap: 15px;
+}
+
+.news-game-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.news-game-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.news-text {
+    flex-grow: 1;
+    text-align: left;
+}
+
+.news-text .news-game-title {
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.news-text .news-description {
+    font-size: 0.9em;
+    line-height: 1.3;
+    color: #555;
+}
+
+.news-button {
+    background-color: #e0e0e0;
+    color: #333;
+    padding: 8px 15px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 0.9em;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    flex-shrink: 0;
+}
+
+.news-button:hover {
+    background-color: #d0d0d0;
+}
+
+/* --- Estilos para o Rodapé (Footer) - mantidos --- */
+.main-footer {
+    background-color: #1a1a1a;
+    color: #ccc;
+    padding: 40px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.footer-top {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.language-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #333;
+    border-radius: 5px;
+    padding: 8px 15px;
+    cursor: pointer;
+    border: 1px solid #555;
+    color: white;
+}
+
+.language-selector .world-icon {
+    width: 20px;
+    height: 20px;
+    filter: invert(1);
+}
+
+.language-selector select {
+    background-color: transparent;
+    color: white;
+    border: none;
+    outline: none;
+    font-size: 1em;
+    cursor: pointer;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    padding-right: 20px;
+    background-image: url('data:image/svg+xml;utf8,<svg fill="white" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 5px top 50%;
+    background-size: 16px auto;
+}
+
+.language-selector select option {
+    background-color: #333;
+    color: white;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.footer-links a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 1.1em;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #fff;
+}
+
+.footer-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-hoyoverse-logo {
+    width: 200px;
+    height: auto;
+    filter: invert(1);
+}
+
+.copyright {
+    font-size: 0.9em;
+    color: #888;
+}
+
+/* Estilos para o Popup "Em Construção" */
+.popup-overlay {
+    display: none; /* Escondido por padrão */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Fundo escuro semi-transparente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Garante que fique acima de tudo */
+}
+
+.popup-content {
+    background-color: #222; /* Fundo escuro similar ao tema do site */
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    color: #fff;
+    max-width: 400px;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    border: 1px solid #444; /* Borda sutil */
+}
+
+.popup-content .close-button {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #aaa;
+    transition: color 0.3s ease;
+}
+
+.popup-content .close-button:hover {
+    color: #fff;
+}
+
+.popup-content .paimon-error-image {
+    max-width: 150px;
+    height: auto;
+    margin-bottom: 20px;
+    border-radius: 8px; /* Levemente arredondado */
+}
+
+.popup-content h3 {
+    font-size: 2em;
+    margin-bottom: 10px;
+    color: #f0e68c; /* Cor amarela para destaque, como em Genshin */
+}
+
+.popup-content p {
+    font-size: 1.1em;
+    line-height: 1.5;
+    color: #ccc;
+}
+
+/* Para esconder o popup inicialmente */
+.popup-overlay.hidden {
+    display: none;
+}
+
+/* Para mostrar o popup */
+.popup-overlay.visible {
+    display: flex;
+}
+
+/* Responsividade básica */
+@media (max-width: 1024px) {
+    /* Em telas um pouco menores, o .container quebra para a introdução */
+    .container {
+        flex-direction: column;
+        align-items: center; /* Centraliza todos os itens do container */
+    }
+
+    .carousel-section,
+    .introduction-section,
+    .aside-products,
+    .nav-news-cards {
+        flex: none; /* Remove o flex grow/shrink para ocupar a largura total */
+        width: 100%;
+        max-width: 90%; /* Limita a largura para melhor visual em telas menores */
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .aside-products {
+        flex-direction: row; /* Volta para linha para mais de uma coluna */
+        flex-wrap: wrap; /* Permite quebrar em várias linhas */
+        justify-content: center; /* Centraliza as imagens */
+        gap: 10px; /* Reduz o espaçamento em telas menores */
+    }
+
+    .product-card {
+        width: 45%; /* Duas colunas em telas menores */
+        max-width: none; /* Remove o limite de largura para preencher */
+    }
+
+    .nav-news-cards {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .news-card {
+        width: 48%;
+        max-width: none;
+    }
+
+    .news-card .news-image {
+        height: 150px;
+    }
+
+    .carousel-text {
+        left: 5%;
+        max-width: 90%;
+        bottom: 5%;
+    }
+
+    .carousel-text .news-title {
+        font-size: 1.8em;
+    }
+
+    .introduction-section {
+        padding: 30px; /* Reduz padding em telas menores */
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+
+    .introduction-title {
+        font-size: 2em;
+    }
+
+    .introduction-section p {
+        font-size: 1em;
+    }
+}
+
+
+@media (max-width: 768px) {
+    /* (Mantenha ou refine os media queries existentes para 768px) */
+    .product-card {
+        width: 45%;
+    }
+    .news-card {
+        width: 48%;
+    }
+}
+
+@media (max-width: 480px) {
+    /* (Mantenha ou refine os media queries existentes para 480px) */
+    .product-card {
+        width: 80%;
+    }
+    .news-card {
+        width: 90%;
+    }
+
+    .news-card .news-image {
+        height: 120px;
+    }
+
+    .news-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .news-game-icon {
+        margin-bottom: 10px;
+    }
+
+    .news-button {
+        width: 100%;
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    .introduction-section {
+        padding: 20px; /* Reduz ainda mais o padding */
+    }
+
+    .introduction-title {
+        font-size: 1.8em;
+    }
+
+    .introduction-section p {
+        font-size: 0.9em;
+    }
+
+    .footer-hoyoverse-logo {
+        width: 150px;
+    }
+}

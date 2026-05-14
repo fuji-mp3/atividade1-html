@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="page_title">HoyoBlogVerse</title>
+    <link rel="stylesheet" href="exercicio1.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <img src="2icon.png" alt="HOYOVERSE Logo" class="logo">
+             <h1>HoyoBlogVerse</h1>
+            <div class="menu-icon">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div>
+            <div class="carousel-section">
+                <div class="carousel-container">
+                    <div class="carousel-slide active">
+                        <img src="1phainon.png" alt="Genshin Impact 1">
+                        <div class="carousel-text">
+                            <p class="game-title" data-key="hsr_game_title">Honkai Star Rail</p>
+                            <p class="news-title" data-key="hsr_news_title">Novo lançamento!</p>
+                            <button class="more-button popup-trigger" data-key="more_button">Mais</button>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="1albedo.jpeg" alt="Genshin Impact 2">
+                        <div class="carousel-text">
+                            <p class="game-title" data-key="genshin_game_title">Genshin Impact</p>
+                            <p class="news-title" data-key="genshin_news_explore">Explore novas aventuras em Teyvat!</p>
+                            <button class="more-button popup-trigger" data-key="more_button">Mais</button>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="1aether.jpeg" alt="Genshin Impact 3">
+                        <div class="carousel-text">
+                            <p class="game-title" data-key="genshin_game_title">Genshin Impact</p>
+                            <p class="news-title" data-key="genshin_news_characters">Novos personagens e eventos!</p>
+                            <button class="more-button popup-trigger" data-key="more_button">Mais</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-nav">
+                    <span class="dot active" onclick="currentSlide(1)"></span>
+                    <span class="dot" onclick="currentSlide(2)"></span>
+                    <span class="dot" onclick="currentSlide(3)"></span>
+                </div>
+
+                <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+                <a class="next" onclick="plusSlides(1)">&#10095;</a>
+            </div>
+            <div class="introduction-section">
+                <h2 class="introduction-title" data-key="intro_title">Introdução</h2>
+                <div class="introduction-content">
+                    <p data-key="intro_paragraph_1">Olá Viajantes e Desbravadores, aqueles que desejam conhecer mais sobre o próprio mundo de Hoyoverse, sua trajetória e até mesmo um pouco mais sobre aquele personagem amado. Aqui, neste blog, eu e minha fiel companheira vamos falar sobre os jogos, as histórias e até mesmo teorias criadas por vocês.</p>
+                    <p data-key="intro_paragraph_2">Neste blog, separaremos novidades, opiniões próprias, algumas dicas, histórias do jogo e um pouco mais para aqueles que desejam se atualizar ou simplesmente saber mais sobre estes jogos antes de jogá-los.</p>
+                    <p data-key="intro_paragraph_3">Para mais informações sobre nós, desça até o rodapé do site para obter links de utilidades. Curioso sobre nosso trabalho, clique nas imagens que deseja para ver mais! Ou talvez esteja interessado nos jogos em si, clique neles também para ir para o site oficial da Hoyoverse.</p>
+                </div>
+            </div>
+        </div>
+
+        <aside class="aside-products">
+            <a href="#" class="product-card popup-trigger">
+                <img src="3bennett.png" alt="Genshin Impact 5.7">
+                <div class="product-label" data-key="product_label_boys">Boys</div>
+                <div class="product-info">
+                    <p class="product-game" data-key="bennett_name">Bennett!</p>
+                    <p class="product-description" data-key="bennett_description">Ele está tentando seu melhor</p>
+                </div>
+            </a>
+            <a href="#" class="product-card popup-trigger">
+                <img src="3heizou.png" alt="Zenless Zone Zero 2.0">
+                <div class="product-label" data-key="product_label_boys">Boys</div>
+                <div class="product-info">
+                    <p class="product-game" data-key="heizou_name">Heizou!</p>
+                    <p class="product-description" data-key="heizou_description">O Melhor Detetive de Inazuma</p>
+                </div>
+            </a>
+            <a href="#" class="product-card popup-trigger">
+                <img src="3scara.png" alt="Honkai: Star Rail 3.3">
+                <div class="product-label" data-key="product_label_boys">Boys</div>
+                <div class="product-info">
+                    <p class="product-game" data-key="wanderer_name">Andarilho</p>
+                    <p class="product-description" data-key="wanderer_description">Viajante de Sumero</p>
+                </div>
+            </a>
+            <a href="#" class="product-card popup-trigger">
+                <img src="3xiao.png" alt="Genshin Impact 5.6">
+                <div class="product-label" data-key="product_label_boys">Boys</div>
+                <div class="product-info">
+                    <p class="product-game" data-key="xiao_name">Xiao!</p>
+                    <p class="product-description" data-key="xiao_description">O Protetor de Liyue</p>
+                </div>
+            </a>
+        </aside>
+
+        <nav class="nav-news-cards">
+            <div class="news-card">
+                <img src="4xiao.jpeg" alt="Genshin Impact News 1" class="news-image">
+                <div class="news-content">
+                    <div class="news-game-icon">
+                        <img src="2icon.png" alt="Game Icon">
+                    </div>
+                    <div class="news-text">
+                        <p class="news-game-title" data-key="genshin_game_title">Genshin Impact</p>
+                        <p class="news-description" data-key="genshin_news_revolutionary">O Jogo Revolucionario</p>
+                    </div>
+                    <a href="https://genshin.hoyoverse.com/pt/home?utm_source=HoYoverse&utm_medium=products" class="news-button" data-key="more_button" target="_blank">Mais</a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <img src="4themis.jpg" alt="Tears of Themis News 2" class="news-image">
+                <div class="news-content">
+                    <div class="news-game-icon">
+                        <img src="2icon.png" alt="Game Icon">
+                    </div>
+                    <div class="news-text">
+                        <p class="news-game-title" data-key="themis_game_title">Tears of Themis</p>
+                        <p class="news-description" data-key="themis_news_conquer">Conquiste e seja Conquistada</p>
+                    </div>
+                    <a href="https://tot.hoyoverse.com/en" class="news-button" data-key="more_button" target="_blank">Mais</a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <img src="4kiana.jpeg" alt="Honkai Impact News 3" class="news-image">
+                <div class="news-content">
+                    <div class="news-game-icon">
+                        <img src="2icon.png" alt="Game Icon">
+                    </div>
+                    <div class="news-text">
+                        <p class="news-game-title" data-key="honkai_impact_game_title">Honkai Impact 3rd</p>
+                        <p class="news-description" data-key="honkai_impact_news_events">Novos eventos e personagens se aproximam!</p>
+                    </div>
+                    <a href="https://honkaiimpact3.hoyoverse.com/global/en-us/fab" class="news-button" data-key="more_button" target="_blank">Mais</a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <img src="4march.jpeg" alt="Honkai Star Rail News 4" class="news-image">
+                <div class="news-content">
+                    <div class="news-game-icon">
+                        <img src="2icon.png" alt="Game Icon">
+                    </div>
+                    <div class="news-text">
+                        <p class="news-game-title" data-key="hsr_game_title">Honkai: Star Rail</p>
+                        <p class="news-description" data-key="hsr_news_genshin2">Genshin Impact 2??</p>
+                    </div>
+                    <a href="https://hsr.hoyoverse.com/en-us/?utm_source=HoYoverse&utm_medium=products" class="news-button" data-key="more_button" target="_blank">Mais</a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <img src="4zzz.jpg" alt="Zenless Zone Zero News 5" class="news-image">
+                <div class="news-content">
+                    <div class="news-game-icon">
+                        <img src="2icon.png" alt="Game Icon">
+                    </div>
+                    <div class="news-text">
+                        <p class="news-game-title" data-key="zzz_game_title">Zenless Zone Zero</p>
+                        <p class="news-description" data-key="zzz_news_explore">Explore a nova cidade e seus mistérios!</p>
+                    </div>
+                    <a href="https://zenless.hoyoverse.com/pt-pt/?utm_source=HoYoverse&utm_medium=products" class="news-button" data-key="more_button" target="_blank">Mais</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="language-selector">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Earth_icon_2.svg/1200px-Earth_icon_2.svg.png" alt="World Icon" class="world-icon">
+                <select id="language" name="language">
+                    <option value="pt-br">Português</option>
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="zh">中文</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <a href="#" data-key="footer_home" class="popup-trigger">Início</a>
+            <a href="#" data-key="footer_news" class="popup-trigger">Notícias</a>
+            <a href="#" data-key="footer_about_us" class="popup-trigger">Sobre Nós</a>
+            <a href="#" data-key="footer_join_us" class="popup-trigger">Junte-se a nós</a>
+            <a href="#" data-key="footer_cooperation" class="popup-trigger">Cooperação</a>
+            <a href="#" data-key="footer_privacy_policy" class="popup-trigger">Política de Privacidade</a>
+            <a href="#" data-key="footer_terms_service" class="popup-trigger">Termos de Serviço</a>
+            <a href="#" data-key="footer_help_center" class="popup-trigger">Centro de assistência</a>
+        </div>
+
+        <div class="footer-bottom">
+            <img src="2icon.png" alt="HOYOVERSE Logo" class="footer-hoyoverse-logo">
+            <p class="copyright" data-key="footer_copyright">Copyright © COGNOSPHERE. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div id="construction-popup" class="popup-overlay">
+        <div class="popup-content">
+            <span class="close-button">&times;</span>
+            <img src="error.png" alt="Paimon Error" class="paimon-error-image">
+            <h3 data-key="popup_title">Página em Construção!</h3>
+            <p data-key="popup_message">Nossa Paimon está trabalhando duro para trazer este conteúdo para você. Volte em breve!</p>
+        </div>
+    </div>
+
+    <script src="carousel.js"></script>
+    <script src="language.js"></script>
+</body>
+</html>
